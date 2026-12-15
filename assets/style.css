@@ -1,22 +1,315 @@
-body { margin: 0; background: #111; font-family: Inter, Arial, sans-serif; }
-.page { padding: 20px; max-width: 1400px; margin: 0 auto; }
-.title { text-align: center; color: #00d4ff; margin-bottom: 8px; }
-.subtitle { text-align: center; color: #aaa; margin-bottom: 30px; }
+/* ============================================================
+   FITNESS HEALTH DASHBOARD — STYLESHEET
+   Dark theme inspired by Apple Health / Fitness:
+   near-black background, rounded gray cards, bright system colors.
+   Layout system matches City Air Tracker (cards, sections, grid).
+   ============================================================ */
 
-.kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 16px; margin-bottom: 32px; }
-.card { background: #1e1e1e; border-radius: 10px; padding: 20px; text-align: center; border: 1px solid; }
-.card-label { color: #aaa; font-size: 14px; margin: 0 0 8px; }
-.card-value { font-size: 32px; margin: 0; }
-.card--blue   { border-color: #00d4ff; } .card--blue .card-value   { color: #00d4ff; }
-.card--green  { border-color: #00ff99; } .card--green .card-value  { color: #00ff99; }
-.card--red    { border-color: #ff6b6b; } .card--red .card-value    { color: #ff6b6b; }
-.card--orange { border-color: #ffaa00; } .card--orange .card-value { color: #ffaa00; }
 
-.chart-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 20px; }
-.chart-card { background: #1e1e1e; border-radius: 10px; padding: 16px; }
-.section-title { color: #fff; font-size: 18px; margin: 0 0 12px; }
+/* ============================================================
+   DESIGN TOKENS (change colors here, they update everywhere)
+   ============================================================ */
+
+:root {
+    --background: #000000;
+    --surface: #1c1c1e;        /* card */
+    --surface-raised: #2c2c2e; /* inputs, hover */
+
+    --text: #f5f5f7;
+    --text-soft: #d1d1d6;
+    --muted: #8e8e93;
+
+    --border: rgba(255, 255, 255, 0.06);
+
+    /* Apple system colors (dark mode) */
+    --blue: #0a84ff;
+    --green: #30d158;
+    --purple: #bf5af2;
+    --orange: #ff9f0a;
+    --pink: #ff375f;
+
+    --radius: 14px;
+    --radius-lg: 22px;
+
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+
+/* ============================================================
+   GLOBAL
+   ============================================================ */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background:
+        radial-gradient(circle at 85% -10%, rgba(10, 132, 255, 0.14), transparent 35%),
+        var(--background);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
+                 Inter, "Segoe UI", Roboto, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+.page {
+    width: min(1280px, calc(100% - 48px));
+    margin: 0 auto;
+    padding-bottom: 64px;
+}
+
+
+/* ============================================================
+   HEADER
+   ============================================================ */
+
+.header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 40px 4px 28px;
+}
+
+.eyebrow {
+    margin: 0 0 6px;
+    color: var(--pink);
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.title {
+    margin: 0;
+    font-size: 36px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    color: var(--text);
+}
+
+.subtitle {
+    margin: 8px 0 0;
+    color: var(--muted);
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.header-badge {
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text-soft);
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+
+/* ============================================================
+   KPI CARDS
+   ============================================================ */
+
+.kpi-row {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 36px;
+}
+
+.card {
+    padding: 20px 22px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow);
+    transition: transform 0.18s ease, background 0.18s ease;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+    background: #232325;
+}
+
+/* label in the card's color, like Apple Health's category names */
+.card-label {
+    margin: 0 0 12px;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.card-value {
+    margin: 0;
+    font-size: 34px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    color: var(--text);
+}
+
+.card-unit {
+    margin-left: 4px;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--muted);
+}
+
+.card-note {
+    margin: 8px 0 0;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.card--blue .card-label   { color: var(--blue); }
+.card--green .card-label  { color: var(--green); }
+.card--purple .card-label { color: var(--purple); }
+.card--pink .card-label   { color: var(--pink); }
+
+
+/* ============================================================
+   SECTIONS (Lifting / Activity / Recovery)
+   ============================================================ */
+
+.section-heading {
+    margin: 0 4px 14px;
+    color: var(--text);
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.4px;
+}
+
+.chart-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 36px;
+}
+
+.chart-card {
+    padding: 22px 22px 10px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow);
+    min-width: 0;
+}
+
+/* a chart that takes the full row */
+.chart-card--wide {
+    grid-column: 1 / -1;
+}
+
+.chart-header {
+    margin-bottom: 12px;
+}
+
+.section-title {
+    margin: 0;
+    color: var(--text);
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.chart-caption {
+    margin: 4px 0 0;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* hide Plotly's floating toolbar */
+.modebar {
+    display: none !important;
+}
+
+
+/* ============================================================
+   DROPDOWN FILTERS (dark)
+   ============================================================ */
+
+/* Dash 4 dropdowns are themed with --Dash-* variables.
+   Overriding them here turns every dropdown dark at once. */
+:root {
+    --Dash-Text-Strong: #f5f5f7;
+    --Dash-Text-Primary: #f5f5f7;
+    --Dash-Text-Weak: #8e8e93;
+    --Dash-Fill-Inverse-Strong: #2c2c2e;          /* dropdown + menu background */
+    --Dash-Fill-Interactive-Strong: #0a84ff;      /* focus / selected accent */
+    --Dash-Fill-Interactive-Weak: rgba(255, 255, 255, 0.06);
+    --Dash-Fill-Primary-Hover: rgba(255, 255, 255, 0.08);
+    --Dash-Fill-Primary-Active: rgba(255, 255, 255, 0.12);
+    --Dash-Stroke-Strong: rgba(255, 255, 255, 0.14);
+    --Dash-Stroke-Weak: rgba(255, 255, 255, 0.08);
+}
+
+.filter {
+    margin-bottom: 8px;
+    font-size: 14px;
+    border-radius: var(--radius) !important;
+    color-scheme: dark;
+}
+
+.dash-dropdown-placeholder {
+    color: var(--muted) !important;
+}
+
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+
+.footer {
+    margin-top: 8px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+
+/* ============================================================
+   RESPONSIVE (tablet and phone)
+   ============================================================ */
+
+@media (max-width: 900px) {
+    .kpi-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .chart-grid {
+        grid-template-columns: 1fr;
+    }
+}
 
 @media (max-width: 600px) {
-  .chart-grid { grid-template-columns: 1fr; }
-  .card-value { font-size: 24px; }
+    .page {
+        width: calc(100% - 24px);
+    }
+
+    .header {
+        flex-direction: column;
+        align-items: flex-start;
+        padding-top: 28px;
+    }
+
+    .title {
+        font-size: 28px;
+    }
+
+    .kpi-row {
+        gap: 12px;
+    }
+
+    .card {
+        padding: 16px;
+    }
+
+    .card-value {
+        font-size: 26px;
+    }
+
+    .chart-card {
+        padding: 16px 12px 8px;
+    }
 }
