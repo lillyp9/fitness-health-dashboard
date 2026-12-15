@@ -53,7 +53,7 @@ fig2.show()
 
 #SQL Query3 - average steps by day of week 
 query3 = """
-SELECT day_of_week , AVG(steps) AS avg_steps
+SELECT AVG(steps) AS avg_steps, day_of_week
 FROM health
 GROUP BY day_of_week
 ORDER BY avg_steps DESC
