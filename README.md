@@ -5,8 +5,8 @@ An interactive, mobile-friendly dashboard built with Python, SQL and Dash. It tr
  
 **Current version: v1.2.0** · [Live demo](https://fitness-health-dashboard.onrender.com/)
  
-![Dashboard on desktop](screenshots/dashboard-desktop.png)
- 
+
+
 ---
  
 ## Before and after
@@ -98,8 +98,8 @@ Tableau version
 
 ![Tableau](tableau.png)
 
-What's next
+## What's next
 
-More features are in development to make the dashboard more personal and goal-focused.
+More features are in development to make the dashboard more personal and goal-focused. From dashboard turn it into a functional live  
 
 
