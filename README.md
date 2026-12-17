@@ -39,13 +39,6 @@ An interactive, mobile-friendly dashboard built with Python, SQL and Dash. It tr
   <img src="screenshots/dashboard-mobile.png" alt="Dashboard on mobile" width="300">
 </p>
  
-<details>
-<summary><b>See the full page</b></summary>
- 
-![Full dashboard](screenshots/dashboard-full.png)
- 
-</details>
- 
 ---
  
 ## What's new in v1.2.0
@@ -100,6 +93,6 @@ Tableau version
 
 ## What's next
 
-More features are in development to make the dashboard more personal and goal-focused. From dashboard turn it into a functional live  
+More features are in development to make the dashboard more personal and goal-focused. From dashboard turn it into a functional live app that is able to take live data and display it.
 
 
